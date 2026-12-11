@@ -1,0 +1,3052 @@
+<!DOCTYPE index.html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>78 and Beyond — Vinyl Emporium</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+ <style>
+  :root {
+   --parchment: #f4ebd9;
+   --parchment-dark: #e6d7bd;
+   --parchment-light: #fbf7ef;
+   --espresso: #211610;
+   --mahogany: #3a2318;
+   --shellac: #141110;
+   --brass: #b6842c;
+   --brass-light: #d7a84e;
+   --oxblood: #7c1f1f;
+   --oxblood-dark: #591414;
+   --sage: #3f5241;
+   --ink-muted: #5f4e41;
+   --border-vintage: rgba(58, 35, 24, 0.22);
+   --shadow-warm: 0 12px 30px rgba(20, 14, 10, 0.16);
+   --font-display: 'Playfair Display', Georgia, serif;
+   --font-body: 'Lora', Georgia, serif;
+   --font-mono: 'Courier Prime', monospace;
+  }
+
+  * {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+  }
+
+  html {
+   scroll-behavior: smooth;
+  }
+
+  body {
+   background-color: var(--parchment);
+   color: var(--espresso);
+   font-family: var(--font-body);
+   line-height: 1.6;
+   min-height: 100vh;
+   display: flex;
+   flex-direction: column;
+   position: relative;
+   overflow-x: hidden;
+   background-image:
+    radial-gradient(circle at 20% 20%, rgba(182, 132, 44, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(124, 31, 31, 0.06), transparent 50%),
+    repeating-linear-gradient(
+     0deg,
+     rgba(33, 22, 16, 0.015) 0px,
+     rgba(33, 22, 16, 0.015) 1px,
+     transparent 1px,
+     transparent 3px
+    );
+  }
+
+  /* Subtle paper grain overlay */
+  body::before {
+   content: "";
+   position: fixed;
+   inset: 0;
+   pointer-events: none;
+   z-index: 9999;
+   opacity: 0.035;
+   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  a, button {
+   font-family: inherit;
+   cursor: pointer;
+  }
+
+  .container {
+   width: 100%;
+   max-width: 1220px;
+   margin: 0 auto;
+   padding: 0 24px;
+  }
+
+  /* Top Announcement Bar */
+  .top-bar {
+   background: var(--shellac);
+   color: var(--parchment-dark);
+   font-family: var(--font-mono);
+   font-size: 0.78rem;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   padding: 8px 24px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   border-bottom: 1px solid var(--brass);
+   flex-wrap: wrap;
+   gap: 8px;
+  }
+
+  .currency-toggle {
+   background: transparent;
+   border: 1px solid rgba(215, 168, 78, 0.45);
+   color: var(--brass-light);
+   padding: 2px 10px;
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+   border-radius: 2px;
+   transition: all 0.2s;
+  }
+  .currency-toggle:hover {
+   background: var(--brass);
+   color: var(--shellac);
+  }
+
+  /* Header & Navigation */
+  header {
+   background: var(--parchment-light);
+   border-bottom: 3px double var(--mahogany);
+   position: sticky;
+   top: 0;
+   z-index: 100;
+   box-shadow: 0 4px 16px rgba(33, 22, 16, 0.08);
+  }
+
+  .header-inner {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 16px 0;
+   gap: 20px;
+  }
+
+  .brand {
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   text-decoration: none;
+   color: var(--espresso);
+   background: none;
+   border: none;
+   text-align: left;
+  }
+
+  .brand-emblem {
+   width: 46px;
+   height: 46px;
+   border-radius: 50%;
+   background: radial-gradient(circle, var(--brass-light) 14%, var(--oxblood) 15%, var(--oxblood) 30%, var(--shellac) 32%);
+   border: 2px solid var(--brass);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+   box-shadow: inset 0 0 0 4px rgba(255,255,255,0.06);
+   transition: transform 0.8s ease;
+  }
+
+  .brand:hover .brand-emblem {
+   transform: rotate(180deg);
+  }
+
+  .brand-title {
+   font-family: var(--font-display);
+   font-size: 1.55rem;
+   font-weight: 800;
+   letter-spacing: 0.02em;
+   line-height: 1.1;
+  }
+
+  .brand-sub {
+   font-family: var(--font-mono);
+   font-size: 0.68rem;
+   text-transform: uppercase;
+   letter-spacing: 0.16em;
+   color: var(--ink-muted);
+   display: block;
+   margin-top: 2px;
+  }
+
+  nav {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+  }
+
+  .nav-btn {
+   background: transparent;
+   border: 1px solid transparent;
+   padding: 8px 14px;
+   font-family: var(--font-mono);
+   font-size: 0.85rem;
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+   color: var(--espresso);
+   transition: all 0.2s;
+   border-radius: 2px;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+   border-color: var(--mahogany);
+   background: rgba(182, 132, 44, 0.14);
+   color: var(--oxblood-dark);
+  }
+
+  .cart-trigger {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   background: var(--espresso);
+   color: var(--parchment-light);
+   border: 1px solid var(--brass);
+   padding: 9px 16px;
+   font-family: var(--font-mono);
+   font-size: 0.85rem;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+   border-radius: 2px;
+   transition: all 0.2s;
+  }
+
+  .cart-trigger:hover {
+   background: var(--oxblood);
+   border-color: var(--brass-light);
+  }
+
+  .cart-badge {
+   background: var(--brass);
+   color: var(--shellac);
+   font-weight: 700;
+   padding: 1px 7px;
+   border-radius: 999px;
+   font-size: 0.78rem;
+  }
+
+  /* Buttons */
+  .btn-primary {
+   background: var(--oxblood);
+   color: var(--parchment-light);
+   border: 1px solid var(--brass);
+   padding: 12px 24px;
+   font-family: var(--font-mono);
+   font-size: 0.88rem;
+   text-transform: uppercase;
+   letter-spacing: 0.1em;
+   transition: all 0.2s;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   border-radius: 2px;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+   background: var(--oxblood-dark);
+   transform: translateY(-1px);
+   box-shadow: 0 4px 12px rgba(124, 31, 31, 0.28);
+  }
+
+  .btn-primary:disabled {
+   opacity: 0.5;
+   cursor: not-allowed;
+  }
+
+  .btn-secondary {
+   background: transparent;
+   color: var(--espresso);
+   border: 1px solid var(--mahogany);
+   padding: 11px 22px;
+   font-family: var(--font-mono);
+   font-size: 0.85rem;
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+   transition: all 0.2s;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   border-radius: 2px;
+  }
+
+  .btn-secondary:hover {
+   background: var(--espresso);
+   color: var(--parchment-light);
+  }
+
+  /* Main Layout */
+  main {
+   flex: 1;
+   padding-bottom: 70px;
+  }
+
+  .view-section {
+   display: none;
+   animation: fadeIn 0.35s ease;
+  }
+
+  .view-section.active {
+   display: block;
+  }
+
+  @keyframes fadeIn {
+   from { opacity: 0; transform: translateY(6px); }
+   to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Ornate Section Header */
+  .section-heading {
+   text-align: center;
+   margin: 48px 0 32px;
+   position: relative;
+  }
+
+  .section-heading .eyebrow {
+   font-family: var(--font-mono);
+   font-size: 0.78rem;
+   text-transform: uppercase;
+   letter-spacing: 0.22em;
+   color: var(--oxblood);
+   display: block;
+   margin-bottom: 6px;
+  }
+
+  .section-heading h2 {
+   font-family: var(--font-display);
+   font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+   font-weight: 700;
+   color: var(--espresso);
+  }
+
+  .ornate-divider {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 14px;
+   margin-top: 12px;
+   color: var(--brass);
+  }
+
+  .ornate-divider::before,
+  .ornate-divider::after {
+   content: "";
+   height: 1px;
+   width: 80px;
+   background: linear-gradient(to right, transparent, var(--brass), transparent);
+  }
+
+  /* Hero Section */
+  .hero {
+   border-bottom: 2px solid var(--border-vintage);
+   background:
+    radial-gradient(circle at 75% 45%, rgba(182, 132, 44, 0.16), transparent 55%),
+    linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment) 100%);
+   padding: 54px 0 64px;
+   overflow: hidden;
+  }
+
+  .hero-grid {
+   display: grid;
+   grid-template-columns: 1.15fr 0.85fr;
+   gap: 48px;
+   align-items: center;
+  }
+
+  .hero-stamp {
+   display: inline-block;
+   font-family: var(--font-mono);
+   font-size: 0.78rem;
+   text-transform: uppercase;
+   letter-spacing: 0.18em;
+   color: var(--oxblood);
+   border: 1px solid var(--oxblood);
+   padding: 4px 12px;
+   margin-bottom: 18px;
+   transform: rotate(-1deg);
+  }
+
+  .hero h1 {
+   font-family: var(--font-display);
+   font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+   line-height: 1.08;
+   font-weight: 800;
+   margin-bottom: 18px;
+   color: var(--espresso);
+  }
+
+  .hero h1 em {
+   color: var(--oxblood);
+   font-style: italic;
+   font-weight: 600;
+  }
+
+  .hero-lead {
+   font-size: 1.12rem;
+   color: var(--ink-muted);
+   max-width: 540px;
+   margin-bottom: 28px;
+  }
+
+  .hero-actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 14px;
+   align-items: center;
+  }
+
+  .hero-stats {
+   margin-top: 34px;
+   padding-top: 22px;
+   border-top: 1px dashed var(--border-vintage);
+   display: flex;
+   gap: 32px;
+   flex-wrap: wrap;
+  }
+
+  .stat-item strong {
+   display: block;
+   font-family: var(--font-display);
+   font-size: 1.5rem;
+   color: var(--espresso);
+  }
+
+  .stat-item span {
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+   color: var(--ink-muted);
+  }
+
+  /* Interactive Gramophone Turntable Widget */
+  .turntable-stage {
+   background: linear-gradient(145deg, #4b2d1f, #2a1810);
+   border: 4px solid var(--brass);
+   border-radius: 10px;
+   padding: 28px;
+   box-shadow: 0 24px 48px rgba(20, 12, 8, 0.32), inset 0 0 28px rgba(0, 0, 0, 0.5);
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+  }
+
+  .platter-wrap {
+   position: relative;
+   width: 280px;
+   height: 280px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+  }
+
+  .turntable-disc {
+   width: 264px;
+   height: 264px;
+   border-radius: 50%;
+   background:
+    repeating-radial-gradient(
+     circle at center,
+     #161312 0px,
+     #161312 2px,
+     #241f1d 3px,
+     #161312 4px
+    );
+   box-shadow: 0 10px 25px rgba(0,0,0,0.6), inset 0 0 0 3px #2e2825;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   position: relative;
+   animation: spinDisc 5s linear infinite;
+   animation-play-state: paused;
+  }
+
+  .turntable-disc.spinning {
+   animation-play-state: running;
+  }
+
+  @keyframes spinDisc {
+   from { transform: rotate(0deg); }
+   to { transform: rotate(360deg); }
+  }
+
+  .turntable-disc::after {
+   content: "";
+   position: absolute;
+   inset: 6px;
+   border-radius: 50%;
+   background: linear-gradient(125deg, rgba(255,255,255,0.12) 0%, transparent 35%, transparent 65%, rgba(255,255,255,0.08) 100%);
+   pointer-events: none;
+  }
+
+  .disc-center-label {
+   width: 96px;
+   height: 96px;
+   border-radius: 50%;
+   background: radial-gradient(circle, var(--oxblood) 0%, #5c1313 100%);
+   border: 3px solid var(--brass-light);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   text-align: center;
+   padding: 8px;
+   color: var(--parchment-light);
+   position: relative;
+   z-index: 2;
+  }
+
+  .disc-center-label span {
+   font-family: var(--font-mono);
+   font-size: 0.56rem;
+   letter-spacing: 0.1em;
+   text-transform: uppercase;
+   color: var(--brass-light);
+  }
+
+  .disc-center-label strong {
+   font-family: var(--font-display);
+   font-size: 0.72rem;
+   line-height: 1.15;
+   margin: 2px 0;
+  }
+
+  .spindle {
+   width: 12px;
+   height: 12px;
+   border-radius: 50%;
+   background: radial-gradient(circle, #f3d58d, #9b6f22);
+   position: absolute;
+   z-index: 4;
+   box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  }
+
+  .tonearm {
+   position: absolute;
+   top: 12px;
+   right: 12px;
+   width: 115px;
+   height: 170px;
+   pointer-events: none;
+   transform-origin: 88% 14%;
+   transform: rotate(-28deg);
+   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+   z-index: 5;
+  }
+
+  .tonearm.engaged {
+   transform: rotate(6deg);
+  }
+
+  .turntable-controls {
+   margin-top: 18px;
+   width: 100%;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   background: rgba(15, 10, 7, 0.55);
+   padding: 10px 14px;
+   border-radius: 4px;
+   border: 1px solid rgba(215, 168, 78, 0.3);
+   color: var(--parchment);
+  }
+
+  .turntable-now {
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+  }
+
+  .turntable-now span {
+   color: var(--brass-light);
+   display: block;
+   font-size: 0.65rem;
+   text-transform: uppercase;
+  }
+
+  .brass-btn {
+   background: linear-gradient(180deg, var(--brass-light), var(--brass));
+   color: var(--shellac);
+   border: none;
+   padding: 7px 14px;
+   font-family: var(--font-mono);
+   font-weight: 700;
+   font-size: 0.75rem;
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+   border-radius: 2px;
+  }
+
+  .brass-btn:hover {
+   filter: brightness(1.08);
+  }
+
+  /* Curated Era Banners */
+  .era-strip {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 18px;
+   margin-top: 32px;
+  }
+
+  .era-card {
+   background: var(--parchment-light);
+   border: 1px solid var(--border-vintage);
+   padding: 22px 18px;
+   text-align: center;
+   transition: all 0.25s;
+   cursor: pointer;
+   position: relative;
+  }
+
+  .era-card::after {
+   content: "";
+   position: absolute;
+   inset: 5px;
+   border: 1px dashed rgba(182, 132, 44, 0.35);
+   pointer-events: none;
+  }
+
+  .era-card:hover {
+   transform: translateY(-4px);
+   border-color: var(--brass);
+   box-shadow: var(--shadow-warm);
+  }
+
+  .era-card .era-year {
+   font-family: var(--font-display);
+   font-size: 1.7rem;
+   font-weight: 800;
+   color: var(--oxblood);
+  }
+
+  .era-card h3 {
+   font-family: var(--font-display);
+   font-size: 1.05rem;
+   margin: 6px 0 4px;
+  }
+
+  .era-card p {
+   font-family: var(--font-mono);
+   font-size: 0.74rem;
+   color: var(--ink-muted);
+  }
+
+  /* Record Cards Grid */
+  .records-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+   gap: 26px;
+  }
+
+  .record-card {
+   background: var(--parchment-light);
+   border: 1px solid var(--border-vintage);
+   display: flex;
+   flex-direction: column;
+   transition: transform 0.25s, box-shadow 0.25s;
+   position: relative;
+   box-shadow: 0 4px 12px rgba(33, 22, 16, 0.06);
+  }
+
+  .record-card:hover {
+   transform: translateY(-5px);
+   box-shadow: var(--shadow-warm);
+   border-color: var(--brass);
+  }
+
+  .sleeve-visual {
+   padding: 20px 20px 14px;
+   background: linear-gradient(180deg, rgba(230, 215, 189, 0.5), rgba(244, 235, 217, 0.2));
+   border-bottom: 1px solid var(--border-vintage);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   cursor: pointer;
+   position: relative;
+   overflow: hidden;
+  }
+
+  .sleeve-art-wrap {
+   position: relative;
+   width: 196px;
+   height: 180px;
+   display: flex;
+   align-items: center;
+  }
+
+  .sleeve-cover {
+   width: 162px;
+   height: 162px;
+   position: relative;
+   z-index: 2;
+   box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.28);
+   border: 1px solid rgba(0,0,0,0.2);
+   overflow: hidden;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   padding: 12px;
+   transition: transform 0.3s ease;
+  }
+
+  .vinyl-peek {
+   position: absolute;
+   right: 0;
+   width: 150px;
+   height: 150px;
+   border-radius: 50%;
+   background: repeating-radial-gradient(circle, #141212 0px, #141212 2px, #25201e 3px, #141212 4px);
+   z-index: 1;
+   transition: transform 0.35s ease;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  }
+
+  .vinyl-peek-label {
+   width: 52px;
+   height: 52px;
+   border-radius: 50%;
+   border: 2px solid var(--brass-light);
+  }
+
+  .record-card:hover .vinyl-peek {
+   transform: translateX(14px) rotate(35deg);
+  }
+
+  .format-ribbon {
+   position: absolute;
+   top: 10px;
+   left: 10px;
+   background: var(--shellac);
+   color: var(--brass-light);
+   font-family: var(--font-mono);
+   font-size: 0.68rem;
+   padding: 2px 8px;
+   letter-spacing: 0.08em;
+   z-index: 4;
+   border: 1px solid var(--brass);
+  }
+
+  .condition-tag {
+   position: absolute;
+   top: 10px;
+   right: 10px;
+   background: var(--parchment);
+   color: var(--oxblood-dark);
+   font-family: var(--font-mono);
+   font-weight: 700;
+   font-size: 0.7rem;
+   padding: 2px 7px;
+   border: 1px solid var(--oxblood);
+   z-index: 4;
+  }
+
+  .record-body {
+   padding: 16px 18px 18px;
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+  }
+
+  .record-meta {
+   font-family: var(--font-mono);
+   font-size: 0.72rem;
+   color: var(--ink-muted);
+   text-transform: uppercase;
+   letter-spacing: 0.06em;
+   margin-bottom: 4px;
+  }
+
+  .record-title {
+   font-family: var(--font-display);
+   font-size: 1.15rem;
+   font-weight: 700;
+   line-height: 1.25;
+   margin-bottom: 4px;
+   cursor: pointer;
+  }
+
+  .record-title:hover {
+   color: var(--oxblood);
+  }
+
+  .record-artist {
+   font-style: italic;
+   color: var(--mahogany);
+   font-size: 0.94rem;
+   margin-bottom: 14px;
+  }
+
+  .record-footer {
+   margin-top: auto;
+   padding-top: 12px;
+   border-top: 1px dashed var(--border-vintage);
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+  }
+
+  .record-price {
+   font-family: var(--font-display);
+   font-size: 1.25rem;
+   font-weight: 700;
+   color: var(--espresso);
+  }
+
+  .btn-card-add {
+   background: var(--espresso);
+   color: var(--parchment-light);
+   border: 1px solid var(--brass);
+   padding: 7px 12px;
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+   text-transform: uppercase;
+   letter-spacing: 0.06em;
+   transition: all 0.2s;
+  }
+
+  .btn-card-add:hover {
+   background: var(--oxblood);
+  }
+
+  /* Catalogue Filters Layout */
+  .catalogue-header {
+   background: var(--parchment-light);
+   border-bottom: 2px solid var(--border-vintage);
+   padding: 34px 0;
+  }
+
+  .catalogue-layout {
+   display: grid;
+   grid-template-columns: 280px 1fr;
+   gap: 32px;
+   margin-top: 32px;
+   align-items: start;
+  }
+
+  .filter-panel {
+   background: var(--parchment-light);
+   border: 1px solid var(--border-vintage);
+   padding: 22px;
+   position: sticky;
+   top: 96px;
+   box-shadow: 0 4px 16px rgba(33, 22, 16, 0.05);
+  }
+
+  .filter-panel-top {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding-bottom: 12px;
+   margin-bottom: 18px;
+   border-bottom: 2px solid var(--mahogany);
+  }
+
+  .filter-panel-top h3 {
+   font-family: var(--font-display);
+   font-size: 1.2rem;
+  }
+
+  .reset-link {
+   background: none;
+   border: none;
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+   text-decoration: underline;
+   color: var(--oxblood);
+  }
+
+  .filter-group {
+   margin-bottom: 20px;
+  }
+
+  .filter-group label {
+   display: block;
+   font-family: var(--font-mono);
+   font-size: 0.76rem;
+   text-transform: uppercase;
+   letter-spacing: 0.1em;
+   color: var(--ink-muted);
+   margin-bottom: 8px;
+   font-weight: 700;
+  }
+
+  .vintage-input, .vintage-select {
+   width: 100%;
+   padding: 10px 12px;
+   background: var(--parchment);
+   border: 1px solid var(--mahogany);
+   font-family: var(--font-mono);
+   font-size: 0.86rem;
+   color: var(--espresso);
+   border-radius: 2px;
+  }
+
+  .vintage-input:focus, .vintage-select:focus {
+   outline: 2px solid var(--brass);
+   border-color: var(--brass);
+  }
+
+  .filter-chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+  }
+
+  .chip-btn {
+   background: var(--parchment);
+   border: 1px solid var(--border-vintage);
+   padding: 5px 10px;
+   font-family: var(--font-mono);
+   font-size: 0.74rem;
+   color: var(--espresso);
+   transition: all 0.15s;
+   border-radius: 2px;
+  }
+
+  .chip-btn:hover {
+   border-color: var(--mahogany);
+  }
+
+  .chip-btn.active {
+   background: var(--oxblood);
+   color: var(--parchment-light);
+   border-color: var(--oxblood);
+  }
+
+  .catalogue-toolbar {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   align-items: center;
+   gap: 14px;
+   margin-bottom: 22px;
+   padding-bottom: 14px;
+   border-bottom: 1px dashed var(--border-vintage);
+  }
+
+  .results-count {
+   font-family: var(--font-mono);
+   font-size: 0.85rem;
+   color: var(--ink-muted);
+  }
+
+  .search-bar-inline {
+   display: flex;
+   gap: 10px;
+   flex-wrap: wrap;
+   align-items: center;
+  }
+
+  /* Product Detail Page */
+  .breadcrumb {
+   padding: 22px 0 12px;
+   font-family: var(--font-mono);
+   font-size: 0.8rem;
+   color: var(--ink-muted);
+   display: flex;
+   align-items: center;
+   gap: 8px;
+  }
+
+  .breadcrumb button {
+   background: none;
+   border: none;
+   color: var(--oxblood);
+   text-decoration: underline;
+   font-family: inherit;
+   font-size: inherit;
+  }
+
+  .product-detail-card {
+   background: var(--parchment-light);
+   border: 1px solid var(--border-vintage);
+   padding: 36px;
+   box-shadow: var(--shadow-warm);
+   display: grid;
+   grid-template-columns: 1fr 1.15fr;
+   gap: 44px;
+   align-items: start;
+  }
+
+  .product-showcase {
+   background: radial-gradient(circle, rgba(182, 132, 44, 0.14), rgba(58, 35, 24, 0.06));
+   border: 1px solid var(--border-vintage);
+   padding: 36px 24px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 24px;
+  }
+
+  .showcase-stage {
+   position: relative;
+   width: 310px;
+   height: 270px;
+   display: flex;
+   align-items: center;
+  }
+
+  .showcase-sleeve {
+   width: 245px;
+   height: 245px;
+   z-index: 2;
+   box-shadow: 10px 14px 28px rgba(0, 0, 0, 0.32);
+   padding: 20px;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   border: 1px solid rgba(0,0,0,0.25);
+  }
+
+  .showcase-disc {
+   position: absolute;
+   right: 0;
+   width: 230px;
+   height: 230px;
+   border-radius: 50%;
+   background: repeating-radial-gradient(circle, #141212 0px, #141212 2.5px, #272220 3.5px, #141212 4.5px);
+   z-index: 1;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+   animation: spinDisc 4.5s linear infinite;
+   animation-play-state: paused;
+  }
+
+  .showcase-disc.playing {
+   animation-play-state: running;
+  }
+
+  .showcase-disc-label {
+   width: 84px;
+   height: 84px;
+   border-radius: 50%;
+   border: 3px solid var(--brass-light);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   text-align: center;
+   font-family: var(--font-mono);
+   font-size: 0.55rem;
+   color: var(--parchment-light);
+   padding: 6px;
+  }
+
+  .audio-preview-box {
+   width: 100%;
+   background: var(--shellac);
+   color: var(--parchment);
+   border: 1px solid var(--brass);
+   padding: 14px 16px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+  }
+
+  .audio-status {
+   font-family: var(--font-mono);
+   font-size: 0.78rem;
+  }
+
+  .audio-status span {
+   display: block;
+   font-size: 0.68rem;
+   color: var(--brass-light);
+   text-transform: uppercase;
+  }
+
+  .product-info h1 {
+   font-family: var(--font-display);
+   font-size: clamp(1.8rem, 3vw, 2.5rem);
+   line-height: 1.15;
+   margin-bottom: 6px;
+  }
+
+  .product-artist {
+   font-size: 1.25rem;
+   font-style: italic;
+   color: var(--oxblood);
+   margin-bottom: 18px;
+  }
+
+  .product-price-row {
+   display: flex;
+   align-items: center;
+   gap: 18px;
+   padding: 16px 0;
+   border-top: 1px dashed var(--border-vintage);
+   border-bottom: 1px dashed var(--border-vintage);
+   margin-bottom: 20px;
+  }
+
+  .product-price {
+   font-family: var(--font-display);
+   font-size: 2rem;
+   font-weight: 800;
+  }
+
+  .stock-pill {
+   font-family: var(--font-mono);
+   font-size: 0.76rem;
+   padding: 4px 10px;
+   background: rgba(63, 82, 65, 0.14);
+   color: var(--sage);
+   border: 1px solid var(--sage);
+   text-transform: uppercase;
+  }
+
+  .specs-table {
+   width: 100%;
+   border-collapse: collapse;
+   margin: 18px 0 24px;
+   font-family: var(--font-mono);
+   font-size: 0.84rem;
+  }
+
+  .specs-table tr {
+   border-bottom: 1px solid rgba(58, 35, 24, 0.12);
+  }
+
+  .specs-table td {
+   padding: 8px 4px;
+  }
+
+  .specs-table td:first-child {
+   color: var(--ink-muted);
+   width: 40%;
+   text-transform: uppercase;
+   font-size: 0.75rem;
+  }
+
+  .condition-note-box {
+   background: var(--parchment);
+   border-left: 3px solid var(--brass);
+   padding: 14px 16px;
+   margin-bottom: 22px;
+   font-size: 0.94rem;
+  }
+
+  .tracklist-box {
+   margin-top: 24px;
+   padding-top: 18px;
+   border-top: 1px dashed var(--border-vintage);
+  }
+
+  .tracklist-box h3 {
+   font-family: var(--font-mono);
+   font-size: 0.84rem;
+   text-transform: uppercase;
+   letter-spacing: 0.1em;
+   margin-bottom: 10px;
+   color: var(--mahogany);
+  }
+
+  .tracklist-cols {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 16px;
+   font-family: var(--font-mono);
+   font-size: 0.82rem;
+  }
+
+  .tracklist-cols ul {
+   list-style: none;
+  }
+
+  .tracklist-cols li {
+   padding: 4px 0;
+   border-bottom: 1px dotted rgba(58, 35, 24, 0.15);
+  }
+
+  .add-controls {
+   display: flex;
+   gap: 12px;
+   align-items: center;
+   flex-wrap: wrap;
+  }
+
+  .qty-stepper {
+   display: inline-flex;
+   border: 1px solid var(--mahogany);
+   background: var(--parchment);
+  }
+
+  .qty-stepper button {
+   width: 36px;
+   height: 44px;
+   border: none;
+   background: transparent;
+   font-family: var(--font-mono);
+   font-size: 1.1rem;
+   color: var(--espresso);
+  }
+
+  .qty-stepper button:hover {
+   background: var(--parchment-dark);
+  }
+
+  .qty-stepper span {
+   width: 40px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-family: var(--font-mono);
+   font-weight: 700;
+  }
+
+  /* Grading Guide Band */
+  .grading-band {
+   margin-top: 56px;
+   background: var(--mahogany);
+   color: var(--parchment);
+   padding: 42px 32px;
+   border-top: 3px double var(--brass);
+   border-bottom: 3px double var(--brass);
+  }
+
+  .grading-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+   gap: 20px;
+   margin-top: 24px;
+  }
+
+  .grade-card {
+   background: rgba(20, 14, 10, 0.45);
+   border: 1px solid rgba(215, 168, 78, 0.35);
+   padding: 16px;
+  }
+
+  .grade-card strong {
+   font-family: var(--font-mono);
+   color: var(--brass-light);
+   display: block;
+   margin-bottom: 6px;
+   font-size: 0.92rem;
+  }
+
+  .grade-card p {
+   font-size: 0.85rem;
+   color: var(--parchment-dark);
+  }
+
+  /* Cart Slide-over Drawer */
+  .drawer-backdrop {
+   position: fixed;
+   inset: 0;
+   background: rgba(16, 11, 8, 0.65);
+   z-index: 500;
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity 0.25s;
+  }
+
+  .drawer-backdrop.open {
+   opacity: 1;
+   pointer-events: auto;
+  }
+
+  .cart-drawer {
+   position: fixed;
+   top: 0;
+   right: 0;
+   height: 100%;
+   width: min(440px, 100vw);
+   background: var(--parchment-light);
+   border-left: 3px double var(--mahogany);
+   z-index: 501;
+   transform: translateX(100%);
+   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+   display: flex;
+   flex-direction: column;
+   box-shadow: -12px 0 36px rgba(0, 0, 0, 0.35);
+  }
+
+  .cart-drawer.open {
+   transform: translateX(0);
+  }
+
+  .cart-header {
+   padding: 20px 24px;
+   background: var(--espresso);
+   color: var(--parchment-light);
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   border-bottom: 2px solid var(--brass);
+  }
+
+  .cart-header h3 {
+   font-family: var(--font-display);
+   font-size: 1.35rem;
+  }
+
+  .close-btn {
+   background: transparent;
+   border: 1px solid rgba(255,255,255,0.3);
+   color: var(--parchment-light);
+   width: 32px;
+   height: 32px;
+   font-size: 1.1rem;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+  }
+
+  .cart-shipping-bar {
+   padding: 12px 24px;
+   background: var(--parchment);
+   border-bottom: 1px dashed var(--border-vintage);
+   font-family: var(--font-mono);
+   font-size: 0.76rem;
+  }
+
+  .progress-track {
+   height: 6px;
+   background: var(--parchment-dark);
+   margin-top: 6px;
+   border-radius: 3px;
+   overflow: hidden;
+  }
+
+  .progress-fill {
+   height: 100%;
+   background: var(--oxblood);
+   transition: width 0.3s ease;
+  }
+
+  .cart-items {
+   flex: 1;
+   overflow-y: auto;
+   padding: 18px 24px;
+  }
+
+  .cart-empty {
+   text-align: center;
+   padding: 48px 16px;
+   color: var(--ink-muted);
+  }
+
+  .cart-item {
+   display: grid;
+   grid-template-columns: 62px 1fr auto;
+   gap: 14px;
+   padding: 14px 0;
+   border-bottom: 1px dashed var(--border-vintage);
+   align-items: center;
+  }
+
+  .cart-thumb {
+   width: 62px;
+   height: 62px;
+   border: 1px solid rgba(0,0,0,0.2);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-family: var(--font-mono);
+   font-size: 0.62rem;
+   text-align: center;
+   padding: 4px;
+   color: #fff;
+   box-shadow: 2px 3px 8px rgba(0,0,0,0.18);
+  }
+
+  .cart-item-info h4 {
+   font-family: var(--font-display);
+   font-size: 0.98rem;
+   line-height: 1.2;
+  }
+
+  .cart-item-info p {
+   font-family: var(--font-mono);
+   font-size: 0.74rem;
+   color: var(--ink-muted);
+   margin: 3px 0 6px;
+  }
+
+  .cart-qty-mini {
+   display: inline-flex;
+   align-items: center;
+   border: 1px solid var(--border-vintage);
+   background: var(--parchment);
+  }
+
+  .cart-qty-mini button {
+   border: none;
+   background: transparent;
+   width: 24px;
+   height: 24px;
+   font-family: var(--font-mono);
+  }
+
+  .cart-qty-mini span {
+   padding: 0 8px;
+   font-family: var(--font-mono);
+   font-size: 0.78rem;
+  }
+
+  .cart-item-actions {
+   text-align: right;
+  }
+
+  .cart-item-price {
+   font-family: var(--font-display);
+   font-weight: 700;
+   display: block;
+   margin-bottom: 6px;
+  }
+
+  .remove-item-btn {
+   background: none;
+   border: none;
+   font-family: var(--font-mono);
+   font-size: 0.72rem;
+   color: var(--oxblood);
+   text-decoration: underline;
+  }
+
+  .cart-footer {
+   padding: 20px 24px;
+   background: var(--parchment);
+   border-top: 2px solid var(--mahogany);
+  }
+
+  .summary-row {
+   display: flex;
+   justify-content: space-between;
+   font-family: var(--font-mono);
+   font-size: 0.85rem;
+   margin-bottom: 6px;
+  }
+
+  .summary-total {
+   display: flex;
+   justify-content: space-between;
+   font-family: var(--font-display);
+   font-size: 1.35rem;
+   font-weight: 800;
+   padding-top: 10px;
+   margin-top: 8px;
+   border-top: 1px dashed var(--mahogany);
+   margin-bottom: 16px;
+  }
+
+  /* Checkout Modal */
+  .modal-overlay {
+   position: fixed;
+   inset: 0;
+   background: rgba(16, 11, 8, 0.75);
+   z-index: 600;
+   display: none;
+   align-items: center;
+   justify-content: center;
+   padding: 20px;
+  }
+
+  .modal-overlay.open {
+   display: flex;
+  }
+
+  .modal-box {
+   background: var(--parchment-light);
+   border: 3px double var(--mahogany);
+   max-width: 560px;
+   width: 100%;
+   max-height: 90vh;
+   overflow-y: auto;
+   padding: 30px;
+   box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+   position: relative;
+  }
+
+  .form-grid {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 14px;
+   margin: 18px 0;
+  }
+
+  .form-field {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+  }
+
+  .form-field.full {
+   grid-column: 1 / -1;
+  }
+
+  .form-field label {
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+   text-transform: uppercase;
+   color: var(--ink-muted);
+  }
+
+  .receipt-box {
+   background: var(--parchment);
+   border: 1px dashed var(--mahogany);
+   padding: 20px;
+   font-family: var(--font-mono);
+   font-size: 0.84rem;
+   margin: 16px 0;
+  }
+
+  /* Toast Notification */
+  .toast {
+   position: fixed;
+   bottom: 24px;
+   left: 50%;
+   transform: translateX(-50%) translateY(90px);
+   background: var(--shellac);
+   color: var(--parchment-light);
+   border: 1px solid var(--brass);
+   padding: 12px 22px;
+   font-family: var(--font-mono);
+   font-size: 0.82rem;
+   z-index: 700;
+   opacity: 0;
+   transition: all 0.3s ease;
+   box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .toast.show {
+   transform: translateX(-50%) translateY(0);
+   opacity: 1;
+  }
+
+  /* Footer */
+  footer {
+   background: var(--shellac);
+   color: var(--parchment-dark);
+   border-top: 3px double var(--brass);
+   padding: 46px 0 28px;
+   margin-top: auto;
+  }
+
+  .footer-grid {
+   display: grid;
+   grid-template-columns: 1.5fr 1fr 1fr;
+   gap: 36px;
+   padding-bottom: 28px;
+   border-bottom: 1px solid rgba(215, 168, 78, 0.25);
+  }
+
+  .footer-grid h4 {
+   font-family: var(--font-display);
+   color: var(--brass-light);
+   font-size: 1.15rem;
+   margin-bottom: 12px;
+  }
+
+  .footer-grid p, .footer-grid li {
+   font-size: 0.9rem;
+   color: rgba(244, 235, 217, 0.78);
+   list-style: none;
+   margin-bottom: 6px;
+  }
+
+  .footer-link {
+   background: none;
+   border: none;
+   color: inherit;
+   font-size: inherit;
+   padding: 0;
+   text-align: left;
+  }
+
+  .footer-link:hover {
+   color: var(--brass-light);
+   text-decoration: underline;
+  }
+
+  .footer-bottom {
+   padding-top: 20px;
+   display: flex;
+   justify-content: space-between;
+   flex-wrap: wrap;
+   gap: 12px;
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+   color: rgba(244, 235, 217, 0.6);
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+   .hero-grid, .catalogue-layout, .product-detail-card {
+    grid-template-columns: 1fr;
+   }
+   .era-strip {
+    grid-template-columns: repeat(2, 1fr);
+   }
+   .filter-panel {
+    position: static;
+   }
+   .footer-grid {
+    grid-template-columns: 1fr;
+   }
+  }
+
+  @media (max-width: 620px) {
+   .header-inner {
+    flex-wrap: wrap;
+   }
+   nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px dashed var(--border-vintage);
+    padding-top: 10px;
+   }
+   .era-strip {
+    grid-template-columns: 1fr;
+   }
+   .tracklist-cols, .form-grid {
+    grid-template-columns: 1fr;
+   }
+   .product-detail-card {
+    padding: 20px;
+   }
+   .showcase-stage {
+    transform: scale(0.88);
+   }
+  }
+ </style>
+</head>
+<body>
+
+ <!-- Top Utility Bar -->
+ <div class="top-bar">
+  <span>Est. 1928 • Archival 78 RPM Shellac & First-Pressing Vinyl • Insured Worldwide Crate Shipping</span>
+  <div>
+   <button class="currency-toggle" id="currencyToggle" title="Switch Currency">Currency: USD ($)</button>
+  </div>
+ </div>
+
+ <!-- Header -->
+ <header>
+  <div class="container header-inner">
+   <button class="brand" onclick="navigateTo('home')">
+    <div class="brand-emblem" aria-hidden="true"></div>
+    <div>
+     <div class="brand-title">Vesper &amp; Needle</div>
+     <span class="brand-sub">Gramophone &amp; Vinyl Emporium</span>
+    </div>
+   </button>
+
+   <nav aria-label="Main Navigation">
+    <button class="nav-btn active" data-nav="home" onclick="navigateTo('home')">Parlour</button>
+    <button class="nav-btn" data-nav="catalogue" onclick="navigateTo('catalogue')">Catalogue</button>
+    <button class="nav-btn" onclick="scrollToGrading()">Grading Guide</button>
+   </nav>
+
+   <button class="cart-trigger" onclick="openCart()">
+    <span>Crate</span>
+    <span class="cart-badge" id="cartCount">0</span>
+   </button>
+  </div>
+ </header>
+
+ <main>
+  <!-- ==================== HOME VIEW ==================== -->
+  <section id="view-home" class="view-section active">
+   <div class="hero">
+    <div class="container hero-grid">
+     <div>
+      <span class="hero-stamp">Strictly Acoustic &amp; Analogue Pressings</span>
+      <h1>Echoes in <em>Shellac</em>, Grooves in Wax.</h1>
+      <p class="hero-lead">
+       Curated 78 RPM gramophone discs, pre-war blues, golden-age Hindustani classics, and mid-century jazz LPs—each ultrasonically cleaned, play-graded, and housed in archival sleeves.
+      </p>
+      <div class="hero-actions">
+       <button class="btn-primary" onclick="navigateTo('catalogue')">Browse Full Catalogue</button>
+       <button class="btn-secondary" onclick="filterAndGo({ format: '78 RPM' })">Explore 78 RPM Shellac</button>
+      </div>
+      <div class="hero-stats">
+       <div class="stat-item">
+        <strong>1924–1976</strong>
+        <span>Pressing Eras</span>
+       </div>
+       <div class="stat-item">
+        <strong>Play-Graded</strong>
+        <span>VJM &amp; Goldmine</span>
+       </div>
+       <div class="stat-item">
+        <strong>Double-Boxed</strong>
+        <span>Shellac-Safe Mailers</span>
+       </div>
+      </div>
+     </div>
+
+     <!-- Interactive Turntable -->
+     <div class="turntable-stage">
+      <div class="platter-wrap">
+       <div class="turntable-disc" id="heroDisc">
+        <div class="disc-center-label">
+         <span>His Master's Parlour</span>
+         <strong>Moonlight Serenade</strong>
+         <span>78 RPM • 1939</span>
+        </div>
+       </div>
+       <div class="spindle"></div>
+       <!-- Brass Tonearm SVG -->
+       <svg class="tonearm" id="heroTonearm" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="96" cy="24" r="18" fill="#d7a84e" stroke="#4a3110" stroke-width="3"/>
+        <circle cx="96" cy="24" r="8" fill="#211610"/>
+        <path d="M92 34 C84 82, 54 118, 28 144" stroke="#d7a84e" stroke-width="7" stroke-linecap="round"/>
+        <path d="M92 34 C84 82, 54 118, 28 144" stroke="#8f631b" stroke-width="2" stroke-linecap="round"/>
+        <rect x="14" y="136" width="22" height="16" rx="3" transform="rotate(-35 25 144)" fill="#211610" stroke="#d7a84e" stroke-width="2"/>
+        <circle cx="19" cy="153" r="3" fill="#d7a84e"/>
+       </svg>
+      </div>
+      <div class="turntable-controls">
+       <div class="turntable-now">
+        <span>Parlour Gramophone</span>
+        <strong id="heroAudioLabel">Idle — Ready to Spin</strong>
+       </div>
+       <button class="brass-btn" id="heroSpinBtn" onclick="toggleHeroTurntable()">Drop Needle</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="container">
+    <!-- Browse by Decade Strip -->
+    <div class="section-heading">
+     <span class="eyebrow">Time Capsules</span>
+     <h2>Browse by Pressing Era</h2>
+     <div class="ornate-divider">✦</div>
+    </div>
+
+    <div class="era-strip">
+     <div class="era-card" onclick="filterAndGo({ decade: '1920s' })">
+      <div class="era-year">1920s</div>
+      <h3>Roaring &amp; Acoustic</h3>
+      <p>Early Jazz, Ragtime &amp; Acoustic 78s</p>
+     </div>
+     <div class="era-card" onclick="filterAndGo({ decade: '1930s' })">
+      <div class="era-year">1930s</div>
+      <h3>Delta &amp; Swing</h3>
+      <p>Pre-War Blues &amp; Big Band Shellac</p>
+     </div>
+     <div class="era-card" onclick="filterAndGo({ decade: '1950s' })">
+      <div class="era-year">1950s</div>
+      <h3>Mono Microgroove</h3>
+      <p>Hard Bop, Rock 'n' Roll &amp; Deep Grooves</p>
+     </div>
+     <div class="era-card" onclick="filterAndGo({ decade: '1960s' })">
+      <div class="era-year">1960s</div>
+      <h3>Golden Stereo</h3>
+      <p>Soul, Classical Ragas &amp; Classic Rock</p>
+     </div>
+    </div>
+
+    <!-- Featured Curations -->
+    <div class="section-heading">
+     <span class="eyebrow">Fresh From the Vault</span>
+     <h2>Collector's Featured Pressings</h2>
+     <div class="ornate-divider">✦</div>
+    </div>
+
+    <div class="records-grid" id="featuredGrid"></div>
+
+    <div style="text-align: center; margin-top: 34px;">
+     <button class="btn-primary" onclick="navigateTo('catalogue')">View All Records in Catalogue →</button>
+    </div>
+   </div>
+
+   <!-- Grading Standards Band -->
+   <section class="grading-band" id="gradingSection">
+    <div class="container">
+     <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+      <span style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-light);">Authenticity &amp; Conservation</span>
+      <h2 style="font-family: var(--font-display); font-size: 2rem; margin-top: 6px;">Our Play-Grading Standards</h2>
+      <p style="color: var(--parchment-dark); margin-top: 8px;">Every 78 RPM shellac and microgroove LP is inspected under halogen lamp and auditioned on calibrated Shure &amp; Ortofon styli.</p>
+     </div>
+     <div class="grading-grid">
+      <div class="grade-card">
+       <strong>M / NM — Mint &amp; Near Mint</strong>
+       <p>Archive-grade lustre. Virtually no surface noise, zero groove wear, crisp original label.</p>
+      </div>
+      <div class="grade-card">
+       <strong>VG+ — Very Good Plus</strong>
+       <p>Light sleeve wisps that do not sound. Vibrant playback with minimal background warmth.</p>
+      </div>
+      <div class="grade-card">
+       <strong>VG — Very Good</strong>
+       <p>Honest vintage patina and light crackle during quiet passages, yet music dominates clearly.</p>
+      </div>
+      <div class="grade-card">
+       <strong>G+ — Good Plus (Rare 78s)</strong>
+       <p>Significant surface greying or wear, offered strictly for ultra-rare pre-war historical sides.</p>
+      </div>
+     </div>
+    </div>
+   </section>
+  </section>
+
+  <!-- ==================== CATALOGUE VIEW ==================== -->
+  <section id="view-catalogue" class="view-section">
+   <div class="catalogue-header">
+    <div class="container">
+     <span style="font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--oxblood);">Archival Inventory</span>
+     <h1 style="font-family: var(--font-display); font-size: 2.3rem; margin: 4px 0;">The Gramophone &amp; Vinyl Catalogue</h1>
+     <p style="color: var(--ink-muted);">Filter by genre, pressing decade, disc format, or condition grade.</p>
+    </div>
+   </div>
+
+   <div class="container catalogue-layout">
+    <!-- Sidebar Filters -->
+    <aside class="filter-panel" aria-label="Catalogue Filters">
+     <div class="filter-panel-top">
+      <h3>Refine Vault</h3>
+      <button class="reset-link" onclick="resetFilters()">Reset All</button>
+     </div>
+
+     <div class="filter-group">
+      <label for="searchInput">Search Artist, Title or Label</label>
+      <input type="text" id="searchInput" class="vintage-input" placeholder="e.g. Coltrane, HMV, 78..." oninput="applyFilters()">
+     </div>
+
+     <div class="filter-group">
+      <label for="genreFilter">Genre</label>
+      <select id="genreFilter" class="vintage-select" onchange="applyFilters()">
+       <option value="All">All Genres</option>
+       <option value="Jazz & Swing">Jazz &amp; Swing</option>
+       <option value="Blues & Folk">Blues &amp; Folk</option>
+       <option value="Hindustani & World">Hindustani &amp; World</option>
+       <option value="Classical & Opera">Classical &amp; Opera</option>
+       <option value="Rock 'n' Roll & Soul">Rock 'n' Roll &amp; Soul</option>
+      </select>
+     </div>
+
+     <div class="filter-group">
+      <label for="decadeFilter">Decade</label>
+      <select id="decadeFilter" class="vintage-select" onchange="applyFilters()">
+       <option value="All">All Decades</option>
+       <option value="1920s">1920s</option>
+       <option value="1930s">1930s</option>
+       <option value="1940s">1940s</option>
+       <option value="1950s">1950s</option>
+       <option value="1960s">1960s</option>
+       <option value="1970s">1970s</option>
+      </select>
+     </div>
+
+     <div class="filter-group">
+      <label>Format</label>
+      <div class="filter-chips" id="formatChips">
+       <button class="chip-btn active" data-value="All" onclick="setChipFilter('format', 'All')">All</button>
+       <button class="chip-btn" data-value="78 RPM" onclick="setChipFilter('format', '78 RPM')">78 RPM Shellac</button>
+       <button class="chip-btn" data-value="33⅓ RPM LP" onclick="setChipFilter('format', '33⅓ RPM LP')">33⅓ LP</button>
+       <button class="chip-btn" data-value="45 RPM Single" onclick="setChipFilter('format', '45 RPM Single')">45 Single</button>
+      </div>
+     </div>
+
+     <div class="filter-group" style="margin-bottom: 0;">
+      <label>Condition Grade</label>
+      <div class="filter-chips" id="conditionChips">
+       <button class="chip-btn active" data-value="All" onclick="setChipFilter('condition', 'All')">All</button>
+       <button class="chip-btn" data-value="NM" onclick="setChipFilter('condition', 'NM')">NM</button>
+       <button class="chip-btn" data-value="VG+" onclick="setChipFilter('condition', 'VG+')">VG+</button>
+       <button class="chip-btn" data-value="VG" onclick="setChipFilter('condition', 'VG')">VG</button>
+       <button class="chip-btn" data-value="G+" onclick="setChipFilter('condition', 'G+')">G+</button>
+      </div>
+     </div>
+    </aside>
+
+    <!-- Results Area -->
+    <div>
+     <div class="catalogue-toolbar">
+      <div class="results-count" id="resultsCount">Showing 14 records</div>
+      <div class="search-bar-inline">
+       <label for="sortSelect" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);">Sort:</label>
+       <select id="sortSelect" class="vintage-select" style="width: auto; padding: 7px 12px;" onchange="applyFilters()">
+        <option value="featured">Curator's Picks</option>
+        <option value="oldest">Year: Oldest First</option>
+        <option value="newest">Year: Newest First</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+       </select>
+      </div>
+     </div>
+
+     <div class="records-grid" id="catalogueGrid"></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ==================== PRODUCT DETAIL VIEW ==================== -->
+  <section id="view-product" class="view-section">
+   <div class="container">
+    <div class="breadcrumb">
+     <button onclick="navigateTo('home')">Parlour</button>
+     <span>/</span>
+     <button onclick="navigateTo('catalogue')">Catalogue</button>
+     <span>/</span>
+     <span id="crumbTitle">Record Detail</span>
+    </div>
+
+    <div id="productDetailContainer"></div>
+
+    <div class="section-heading" style="margin-top: 60px;">
+     <span class="eyebrow">You Might Also Admire</span>
+     <h2>Companion Pressings</h2>
+     <div class="ornate-divider">✦</div>
+    </div>
+    <div class="records-grid" id="relatedGrid"></div>
+   </div>
+  </section>
+ </main>
+
+ <!-- Footer -->
+ <footer>
+  <div class="container">
+   <div class="footer-grid">
+    <div>
+     <h4>Vesper &amp; Needle</h4>
+     <p>Specialists in acoustic-era 78 RPM shellac discs, pre-war country &amp; delta blues, golden-era Hindustani classical pressings, and original deep-groove mono LPs.</p>
+    </div>
+    <div>
+     <h4>Navigation</h4>
+     <ul>
+      <li><button class="footer-link" onclick="navigateTo('home')">Parlour Home</button></li>
+      <li><button class="footer-link" onclick="navigateTo('catalogue')">Full Catalogue</button></li>
+      <li><button class="footer-link" onclick="filterAndGo({ format: '78 RPM' })">78 RPM Shellac</button></li>
+      <li><button class="footer-link" onclick="filterAndGo({ format: '33⅓ RPM LP' })">33⅓ RPM Vinyl LPs</button></li>
+     </ul>
+    </div>
+    <div>
+     <h4>Archival Shipping</h4>
+     <p>All 78 RPM records ship sandwiched between 4-ply corrugated boards inside oversized foam-lined cartons.</p>
+     <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--brass-light); margin-top: 8px;">Free insured shipping over $150</p>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <span>© 2026 Vesper &amp; Needle Gramophone Emporium</span>
+    <span>Hand-graded &amp; ultrasonically conserved</span>
+   </div>
+  </div>
+ </footer>
+
+ <!-- Slide-Over Cart Drawer -->
+ <div class="drawer-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+ <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Crate">
+  <div class="cart-header">
+   <h3>Your Record Crate</h3>
+   <button class="close-btn" onclick="closeCart()" aria-label="Close Crate">✕</button>
+  </div>
+
+  <div class="cart-shipping-bar" id="shippingProgressBox">
+   <span id="shippingMsg">Add $150.00 for complimentary insured crate shipping</span>
+   <div class="progress-track">
+    <div class="progress-fill" id="shippingBarFill" style="width: 0%;"></div>
+   </div>
+  </div>
+
+  <div class="cart-items" id="cartItemsContainer"></div>
+
+  <div class="cart-footer" id="cartFooter">
+   <div class="summary-row">
+    <span>Subtotal</span>
+    <span id="cartSubtotal">$0.00</span>
+   </div>
+   <div class="summary-row">
+    <span>Archival Box &amp; Insurance</span>
+    <span id="cartShipping">$14.00</span>
+   </div>
+   <div class="summary-total">
+    <span>Total</span>
+    <span id="cartTotal">$0.00</span>
+   </div>
+   <button class="btn-primary" style="width: 100%;" id="checkoutBtn" onclick="openCheckoutModal()">Proceed to Collector's Checkout</button>
+  </div>
+ </aside>
+
+ <!-- Checkout Modal -->
+ <div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+   <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--mahogany); padding-bottom: 12px;">
+    <h2 style="font-family: var(--font-display); font-size: 1.5rem;">Dispatch &amp; Settlement</h2>
+    <button class="close-btn" style="color: var(--espresso); border-color: var(--mahogany);" onclick="closeCheckoutModal()">✕</button>
+   </div>
+
+   <div id="checkoutFormWrap">
+    <form onsubmit="submitOrder(event)">
+     <div class="form-grid">
+      <div class="form-field">
+       <label>Collector Name</label>
+       <input type="text" class="vintage-input" required placeholder="Arthur Pendelton" id="coName">
+      </div>
+      <div class="form-field">
+       <label>Email for Dispatch Note</label>
+       <input type="email" class="vintage-input" required placeholder="arthur@parlour.org" id="coEmail">
+      </div>
+      <div class="form-field full">
+       <label>Shipping Address</label>
+       <input type="text" class="vintage-input" required placeholder="42 Abbey Lane, Heritage Quarter" id="coAddress">
+      </div>
+      <div class="form-field">
+       <label>City</label>
+       <input type="text" class="vintage-input" required placeholder="Kolkata / London" id="coCity">
+      </div>
+      <div class="form-field">
+       <label>Postal Code</label>
+       <input type="text" class="vintage-input" required placeholder="700016" id="coZip">
+      </div>
+     </div>
+
+     <div class="receipt-box" id="checkoutSummaryBox"></div>
+
+     <button type="submit" class="btn-primary" style="width: 100%;">Confirm &amp; Seal Order</button>
+    </form>
+   </div>
+
+   <div id="checkoutSuccessWrap" style="display: none; text-align: center; padding: 14px 0;">
+    <div style="font-size: 2.4rem; color: var(--oxblood); margin-bottom: 8px;">✦</div>
+    <h3 style="font-family: var(--font-display); font-size: 1.7rem; margin-bottom: 8px;">Order Logged in the Ledger</h3>
+    <p style="color: var(--ink-muted); margin-bottom: 16px;">Your records are being pulled from the climate-controlled vault and packed in archival shellac-safe mailers.</p>
+    <div class="receipt-box" id="orderReceiptBox" style="text-align: left;"></div>
+    <button class="btn-primary" onclick="finishCheckout()">Return to Emporium</button>
+   </div>
+  </div>
+ </div>
+
+ <!-- Toast -->
+ <div class="toast" id="toast"></div>
+
+ <script>
+  // ==========================================
+  // 1. CATALOGUE DATA
+  // ==========================================
+  const RECORDS = [
+   {
+    id: "rec-01",
+    title: "West End Blues / Fireworks",
+    artist: "Louis Armstrong & His Hot Five",
+    label: "Okeh Records",
+    catNo: "OKeh 8597",
+    year: 1928,
+    decade: "1920s",
+    genre: "Jazz & Swing",
+    format: "78 RPM",
+    size: '10" Shellac',
+    condition: "VG+",
+    priceUSD: 145,
+    stock: 1,
+    featured: true,
+    palette: { bg: "#7c1f1f", accent: "#d7a84e", text: "#fbf7ef", discLabel: "#8f1d1d" },
+    conditionNotes: "Remarkably glossy 1928 electric-era Okeh shellac. Minor edge scuff not into grooves; plays loud, crisp, and commanding with minimal surface whisper.",
+    tracks: {
+     sideA: ["1. West End Blues (3:18)"],
+     sideB: ["1. Fireworks (3:05)"]
+    },
+    audioFreqs: [261.6, 311.1, 392.0, 466.2]
+   },
+   {
+    id: "rec-02",
+    title: "Cross Road Blues / Ramblin' on My Mind",
+    artist: "Robert Johnson",
+    label: "Vocalion Records",
+    catNo: "Vo 03519",
+    year: 1937,
+    decade: "1930s",
+    genre: "Blues & Folk",
+    format: "78 RPM",
+    size: '10" Shellac',
+    condition: "G+",
+    priceUSD: 380,
+    stock: 1,
+    featured: true,
+    palette: { bg: "#1c2633", accent: "#e0b354", text: "#f4ebd9", discLabel: "#213042" },
+    conditionNotes: "Rare original late-30s Vocalion pressing. Expected greying and honest pre-war crackle throughout, yet Johnson's vocal and guitar slide pierce through cleanly.",
+    tracks: {
+     sideA: ["1. Cross Road Blues (2:39)"],
+     sideB: ["1. Ramblin' on My Mind (2:51)"]
+    },
+    audioFreqs: [220.0, 261.6, 293.7, 329.6]
+   },
+   {
+    id: "rec-03",
+    title: "Blue Train (Deep Groove Mono)",
+    artist: "John Coltrane",
+    label: "Blue Note",
+    catNo: "BLP 1577",
+    year: 1957,
+    decade: "1950s",
+    genre: "Jazz & Swing",
+    format: "33⅓ RPM LP",
+    size: '12" Heavyweight Vinyl',
+    condition: "NM",
+    priceUSD: 295,
+    stock: 1,
+    featured: true,
+    palette: { bg: "#143b5c", accent: "#f4ebd9", text: "#ffffff", discLabel: "#1d588a" },
+    conditionNotes: "47 West 63rd NYC address, Plastylite 'ear' & RVG stamped in deadwax. Laminated cover still gleams; disc is near-archival perfection.",
+    tracks: {
+     sideA: ["1. Blue Train (10:43)", "2. Moment's Notice (9:10)"],
+     sideB: ["1. Locomotion (7:14)", "2. I'm Old Fashioned (7:58)", "3. Lazy Bird (7:00)"]
+    },
+    audioFreqs: [293.7, 349.2, 440.0, 523.3]
+   },
+   {
+    id: "rec-04",
+    title: "Babul Mora / Jab Dil Hi Toot Gaya",
+    artist: "K.L. Saigal",
+    label: "His Master's Voice (Dum Dum)",
+    catNo: "HMV N 5604",
+    year: 1946,
+    decade: "1940s",
+    genre: "Hindustani & World",
+    format: "78 RPM",
+    size: '10" Shellac',
+    condition: "VG+",
+    priceUSD: 95,
+    stock: 2,
+    featured: true,
+    palette: { bg: "#5a2a18", accent: "#d7a84e", text: "#fbf7ef", discLabel: "#7d291d" },
+    conditionNotes: "Pressed at Dum Dum, Calcutta. Classic Nipper dog-and-gramophone label in vivid red & gold. Warm, resonant playback.",
+    tracks: {
+     sideA: ["1. Babul Mora Naihar Chhooto Jaaye"],
+     sideB: ["1. Jab Dil Hi Toot Gaya (Shahjehan)"]
+    },
+    audioFreqs: [261.6, 293.7, 349.2, 440.0]
+   },
+   {
+    id: "rec-05",
+    title: "In the Wee Small Hours",
+    artist: "Frank Sinatra",
+    label: "Capitol Records",
+    catNo: "W-581",
+    year: 1955,
+    decade: "1950s",
+    genre: "Jazz & Swing",
+    format: "33⅓ RPM LP",
+    size: '12" Mono Vinyl',
+    condition: "VG+",
+    priceUSD: 78,
+    stock: 2,
+    featured: false,
+    palette: { bg: "#202b3d", accent: "#cfa14b", text: "#f4ebd9", discLabel: "#2d3d56" },
+    conditionNotes: "Original turquoise Capitol label. Cover has light corner softening; vinyl retains high lustre with silent transitions between ballads.",
+    tracks: {
+     sideA: ["1. In the Wee Small Hours", "2. Mood Indigo", "3. Glad to Be Unhappy", "4. I Get Along Without You"],
+     sideB: ["1. Deep in a Dream", "2. I See Your Face Before Me", "3. Can't We Be Friends?"]
+    },
+    audioFreqs: [246.9, 293.7, 370.0, 440.0]
+   },
+   {
+    id: "rec-06",
+    title: "Raga Bhairavi — Shehnai Recital",
+    artist: "Ustad Bismillah Khan",
+    label: "His Master's Voice",
+    catNo: "ECLP 2258",
+    year: 1962,
+    decade: "1960s",
+    genre: "Hindustani & World",
+    format: "33⅓ RPM LP",
+    size: '12" Mono Vinyl',
+    condition: "NM",
+    priceUSD: 115,
+    stock: 1,
+    featured: false,
+    palette: { bg: "#6b331b", accent: "#e8be66", text: "#fbf7ef", discLabel: "#822727" },
+    conditionNotes: "First Indian mono pressing with flip-back laminated sleeve. Mesmerizing fidelity on the Benares shehnai harmonics.",
+    tracks: {
+     sideA: ["1. Raga Todi (Alap & Gat in Teental)"],
+     sideB: ["1. Mishra Thumri in Bhairavi", "2. Dhun"]
+    },
+    audioFreqs: [261.6, 277.2, 329.6, 392.0]
+   },
+   {
+    id: "rec-07",
+    title: "Moonlight Serenade / Sunrise Serenade",
+    artist: "Glenn Miller & His Orchestra",
+    label: "Bluebird Records",
+    catNo: "B-10214",
+    year: 1939,
+    decade: "1930s",
+    genre: "Jazz & Swing",
+    format: "78 RPM",
+    size: '10" Shellac',
+    condition: "VG+",
+    priceUSD: 48,
+    stock: 3,
+    featured: false,
+    palette: { bg: "#1c334a", accent: "#d9b061", text: "#fbf7ef", discLabel: "#20476e" },
+    conditionNotes: "Iconic buff-and-blue Bluebird scroll label. Clean grooves; clarinet lead floats effortlessly over warm brass section.",
+    tracks: {
+     sideA: ["1. Moonlight Serenade (3:22)"],
+     sideB: ["1. Sunrise Serenade (3:25)"]
+    },
+    audioFreqs: [261.6, 329.6, 392.0, 493.9]
+   },
+   {
+    id: "rec-08",
+    title: "Johnny B. Goode / Around & Around",
+    artist: "Chuck Berry",
+    label: "Chess Records",
+    catNo: "Chess 1691",
+    year: 1958,
+    decade: "1950s",
+    genre: "Rock 'n' Roll & Soul",
+    format: "45 RPM Single",
+    size: '7" Vinyl (Large Hole)',
+    condition: "VG",
+    priceUSD: 64,
+    stock: 2,
+    featured: false,
+    palette: { bg: "#2b2b42", accent: "#e09f3e", text: "#ffffff", discLabel: "#2a396b" },
+    conditionNotes: "Original silver-top blue Chess 45. Some light jukebox hairlines, plays punchy and hot with classic Chess compression.",
+    tracks: {
+     sideA: ["1. Johnny B. Goode (2:41)"],
+     sideB: ["1. Around and Around (2:42)"]
+    },
+    audioFreqs: [233.1, 293.7, 349.2, 466.2]
+   },
+   {
+    id: "rec-09",
+    title: "Goldberg Variations, BWV 988",
+    artist: "Glenn Gould (Piano)",
+    label: "Columbia Masterworks",
+    catNo: "ML 5060",
+    year: 1956,
+    decade: "1950s",
+    genre: "Classical & Opera",
+    format: "33⅓ RPM LP",
+    size: '12" 6-Eye Mono LP',
+    condition: "VG+",
+    priceUSD: 88,
+    stock: 1,
+    featured: false,
+    palette: { bg: "#382c26", accent: "#d7a84e", text: "#f4ebd9", discLabel: "#3d3d3d" },
+    conditionNotes: "Original Columbia '6-Eye' mono pressing. Clean silent surfaces preserve every delicate contrapuntal voice—and Gould's faint humming.",
+    tracks: {
+     sideA: ["1. Aria & Variations 1–15"],
+     sideB: ["1. Variations 16–30 & Aria da Capo"]
+    },
+    audioFreqs: [196.0, 246.9, 293.7, 392.0]
+   },
+   {
+    id: "rec-10",
+    title: "Strange Fruit / Fine and Mellow",
+    artist: "Billie Holiday",
+    label: "Commodore Records",
+    catNo: "Commodore 526",
+    year: 1939,
+    decade: "1930s",
+    genre: "Blues & Folk",
+    format: "78 RPM",
+    size: '10" Shellac',
+    condition: "VG",
+    priceUSD: 190,
+    stock: 1,
+    featured: false,
+    palette: { bg: "#291818", accent: "#c9963b", text: "#f4ebd9", discLabel: "#5e1a1a" },
+    conditionNotes: "Historic 1939 Commodore pressing. Moderate surface wear commensurate with age, zero cracks or chips. Deeply moving presence.",
+    tracks: {
+     sideA: ["1. Strange Fruit (3:12)"],
+     sideB: ["1. Fine and Mellow (3:14)"]
+    },
+    audioFreqs: [233.1, 277.2, 349.2, 415.3]
+   },
+   {
+    id: "rec-11",
+    title: "At Last! (Mono Pressing)",
+    artist: "Etta James",
+    label: "Argo Records",
+    catNo: "LP 4003",
+    year: 1960,
+    decade: "1960s",
+    genre: "Rock 'n' Roll & Soul",
+    format: "33⅓ RPM LP",
+    size: '12" Mono Vinyl',
+    condition: "VG+",
+    priceUSD: 135,
+    stock: 1,
+    featured: false,
+    palette: { bg: "#4a1b24", accent: "#e8be66", text: "#fbf7ef", discLabel: "#592b33" },
+    conditionNotes: "Original grey Argo deep-groove label. Jacket shows slight shelf ring; vinyl plays rich, warm, and commanding.",
+    tracks: {
+     sideA: ["1. Anything to Say You're Mine", "2. My Dearest Darling", "3. Trust in Me", "4. Sunday Kind of Love"],
+     sideB: ["1. At Last", "2. All I Could Do Was Cry", "3. Stormy Weather"]
+    },
+    audioFreqs: [261.6, 329.6, 392.0, 523.3]
+   },
+   {
+    id: "rec-12",
+    title: "Rhapsody in Blue (Acoustic Cut)",
+    artist: "Paul Whiteman & George Gershwin",
+    label: "Victor Talking Machine Co.",
+    catNo: "Victor 55225",
+    year: 1924,
+    decade: "1920s",
+    genre: "Classical & Opera",
+    format: "78 RPM",
+    size: '12" Acoustic Shellac',
+    condition: "VG",
+    priceUSD: 165,
+    stock: 1,
+    featured: false,
+    palette: { bg: "#3b2e21", accent: "#d7a84e", text: "#fbf7ef", discLabel: "#1c1816" },
+    conditionNotes: "1924 Batwing Victor 12-inch acoustic recording featuring Gershwin himself at the piano. Stunning historical artifact in strong VG shape.",
+    tracks: {
+     sideA: ["1. Rhapsody in Blue — Part 1"],
+     sideB: ["1. Rhapsody in Blue — Part 2"]
+    },
+    audioFreqs: [233.1, 293.7, 349.2, 466.2]
+   },
+   {
+    id: "rec-13",
+    title: "What's Going On / God Is Love",
+    artist: "Marvin Gaye",
+    label: "Tamla Motown",
+    catNo: "T-54201",
+    year: 1971,
+    decade: "1970s",
+    genre: "Rock 'n' Roll & Soul",
+    format: "45 RPM Single",
+    size: '7" Vinyl (45 RPM)',
+    condition: "NM",
+    priceUSD: 42,
+    stock: 4,
+    featured: false,
+    palette: { bg: "#324732", accent: "#e0b354", text: "#fbf7ef", discLabel: "#7d6822" },
+    conditionNotes: "Crisp yellow Tamla globe label, unplayed deadstock condition with original company paper sleeve.",
+    tracks: {
+     sideA: ["1. What's Going On (3:53)"],
+     sideB: ["1. God Is Love (2:50)"]
+    },
+    audioFreqs: [246.9, 311.1, 370.0, 493.9]
+   },
+   {
+    id: "rec-14",
+    title: "La Vie En Rose / Un Refrain Courait",
+    artist: "Édith Piaf",
+    label: "Columbia France",
+    catNo: "BF 107",
+    year: 1947,
+    decade: "1940s",
+    genre: "Classical & Opera",
+    format: "78 RPM",
+    size: '10" Shellac',
+    condition: "VG+",
+    priceUSD: 82,
+    stock: 2,
+    featured: false,
+    palette: { bg: "#4a2424", accent: "#e8be66", text: "#fbf7ef", discLabel: "#293954" },
+    conditionNotes: "Original French post-war Columbia 78 pressing. Deep, warm vocal timbre with gentle, soothing analog patina.",
+    tracks: {
+     sideA: ["1. La Vie En Rose (3:07)"],
+     sideB: ["1. Un Refrain Courait Dans La Rue"]
+    },
+    audioFreqs: [261.6, 329.6, 440.0, 523.3]
+   }
+  ];
+
+  // ==========================================
+  // 2. STATE & STORAGE
+  // ==========================================
+  const INR_RATE = 84;
+  let state = {
+   currentView: "home",
+   activeProductId: null,
+   currency: "USD",
+   filters: {
+    search: "",
+    genre: "All",
+    decade: "All",
+    format: "All",
+    condition: "All",
+    sort: "featured"
+   },
+   cart: []
+  };
+
+  try {
+   const savedCart = localStorage.getItem("vesper_needle_cart");
+   if (savedCart) state.cart = JSON.parse(savedCart);
+  } catch (e) {}
+
+  function saveCart() {
+   try {
+    localStorage.setItem("vesper_needle_cart", JSON.stringify(state.cart));
+   } catch (e) {}
+  }
+
+  function formatPrice(usdAmount) {
+   if (state.currency === "INR") {
+    const inr = Math.round(usdAmount * INR_RATE);
+    return "₹" + inr.toLocaleString("en-IN");
+   }
+   return "$" + usdAmount.toFixed(2);
+  }
+
+  document.getElementById("currencyToggle").addEventListener("click", () => {
+   state.currency = state.currency === "USD" ? "INR" : "USD";
+   document.getElementById("currencyToggle").textContent =
+    state.currency === "USD" ? "Currency: USD ($)" : "Currency: INR (₹)";
+   renderFeatured();
+   applyFilters();
+   if (state.activeProductId) renderProductDetail(state.activeProductId);
+   renderCart();
+   showToast(`Prices switched to ${state.currency}`);
+  });
+
+  // ==========================================
+  // 3. NAVIGATION & ROUTING
+  // ==========================================
+  function navigateTo(view, productId = null) {
+   stopAllAudio();
+   state.currentView = view;
+
+   document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+   document.getElementById(`view-${view}`).classList.add("active");
+
+   document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.nav === view);
+   });
+
+   if (view === "product" && productId) {
+    state.activeProductId = productId;
+    renderProductDetail(productId);
+   }
+
+   if (view === "catalogue") {
+    applyFilters();
+   }
+
+   window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function scrollToGrading() {
+   navigateTo("home");
+   setTimeout(() => {
+    document.getElementById("gradingSection").scrollIntoView({ behavior: "smooth" });
+   }, 100);
+  }
+
+  function filterAndGo(preset) {
+   resetFilters(false);
+   if (preset.decade) {
+    state.filters.decade = preset.decade;
+    document.getElementById("decadeFilter").value = preset.decade;
+   }
+   if (preset.format) {
+    state.filters.format = preset.format;
+    syncChipUI("formatChips", preset.format);
+   }
+   navigateTo("catalogue");
+  }
+
+  // ==========================================
+  // 4. CARD RENDERING
+  // ==========================================
+  function createRecordCardHTML(rec) {
+   return `
+    <article class="record-card">
+     <div class="sleeve-visual" onclick="navigateTo('product', '${rec.id}')">
+      <span class="format-ribbon">${rec.format}</span>
+      <span class="condition-tag">${rec.condition}</span>
+      <div class="sleeve-art-wrap">
+       <div class="vinyl-peek">
+        <div class="vinyl-peek-label" style="background: ${rec.palette.discLabel};"></div>
+       </div>
+       <div class="sleeve-cover" style="background: ${rec.palette.bg}; color: ${rec.palette.text};">
+        <div style="font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: ${rec.palette.accent}; border-bottom: 1px solid ${rec.palette.accent}; padding-bottom: 4px;">
+         ${rec.label}
+        </div>
+        <div style="text-align: center; padding: 4px 0;">
+         <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; line-height: 1.15;">${rec.title.split('/')[0]}</div>
+         <div style="font-size: 0.72rem; font-style: italic; opacity: 0.88; margin-top: 4px;">${rec.artist}</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.58rem; opacity: 0.85;">
+         <span>${rec.catNo}</span>
+         <span>${rec.year}</span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="record-body">
+      <div class="record-meta">${rec.genre} • ${rec.year}</div>
+      <h3 class="record-title" onclick="navigateTo('product', '${rec.id}')">${rec.title}</h3>
+      <div class="record-artist">${rec.artist}</div>
+      <div class="record-footer">
+       <span class="record-price">${formatPrice(rec.priceUSD)}</span>
+       <button class="btn-card-add" onclick="addToCart('${rec.id}', 1)">+ Add to Crate</button>
+      </div>
+     </div>
+    </article>
+   `;
+  }
+
+  function renderFeatured() {
+   const featured = RECORDS.filter(r => r.featured);
+   document.getElementById("featuredGrid").innerHTML = featured.map(createRecordCardHTML).join("");
+  }
+
+  // ==========================================
+  // 5. CATALOGUE SEARCH & FILTERS
+  // ==========================================
+  function setChipFilter(type, value) {
+   state.filters[type] = value;
+   syncChipUI(type === "format" ? "formatChips" : "conditionChips", value);
+   applyFilters();
+  }
+
+  function syncChipUI(containerId, activeValue) {
+   document.querySelectorAll(`#${containerId} .chip-btn`).forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.value === activeValue);
+   });
+  }
+
+  function resetFilters(rerender = true) {
+   state.filters = {
+    search: "",
+    genre: "All",
+    decade: "All",
+    format: "All",
+    condition: "All",
+    sort: "featured"
+   };
+   document.getElementById("searchInput").value = "";
+   document.getElementById("genreFilter").value = "All";
+   document.getElementById("decadeFilter").value = "All";
+   document.getElementById("sortSelect").value = "featured";
+   syncChipUI("formatChips", "All");
+   syncChipUI("conditionChips", "All");
+   if (rerender) applyFilters();
+  }
+
+  function applyFilters() {
+   state.filters.search = document.getElementById("searchInput").value.trim().toLowerCase();
+   state.filters.genre = document.getElementById("genreFilter").value;
+   state.filters.decade = document.getElementById("decadeFilter").value;
+   state.filters.sort = document.getElementById("sortSelect").value;
+
+   let filtered = RECORDS.filter(r => {
+    const matchesSearch = !state.filters.search ||
+     r.title.toLowerCase().includes(state.filters.search) ||
+     r.artist.toLowerCase().includes(state.filters.search) ||
+     r.label.toLowerCase().includes(state.filters.search) ||
+     r.catNo.toLowerCase().includes(state.filters.search);
+
+    const matchesGenre = state.filters.genre === "All" || r.genre === state.filters.genre;
+    const matchesDecade = state.filters.decade === "All" || r.decade === state.filters.decade;
+    const matchesFormat = state.filters.format === "All" || r.format === state.filters.format;
+    const matchesCond = state.filters.condition === "All" || r.condition === state.filters.condition;
+
+    return matchesSearch && matchesGenre && matchesDecade && matchesFormat && matchesCond;
+   });
+
+   // Sorting
+   filtered.sort((a, b) => {
+    if (state.filters.sort === "oldest") return a.year - b.year;
+    if (state.filters.sort === "newest") return b.year - a.year;
+    if (state.filters.sort === "price-asc") return a.priceUSD - b.priceUSD;
+    if (state.filters.sort === "price-desc") return b.priceUSD - a.priceUSD;
+    return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+   });
+
+   const grid = document.getElementById("catalogueGrid");
+   const countEl = document.getElementById("resultsCount");
+   countEl.textContent = `Showing ${filtered.length} of ${RECORDS.length} archival pressings`;
+
+   if (filtered.length === 0) {
+    grid.innerHTML = `
+     <div style="grid-column: 1 / -1; text-align: center; padding: 54px 20px; background: var(--parchment-light); border: 1px dashed var(--mahogany);">
+      <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 8px;">No Pressings Found in This Drawer</h3>
+      <p style="color: var(--ink-muted); margin-bottom: 18px;">Try widening your decade, format, or condition filters.</p>
+      <button class="btn-secondary" onclick="resetFilters()">Clear All Filters</button>
+     </div>
+    `;
+   } else {
+    grid.innerHTML = filtered.map(createRecordCardHTML).join("");
+   }
+  }
+
+  // ==========================================
+  // 6. PRODUCT DETAIL VIEW
+  // ==========================================
+  let detailQty = 1;
+
+  function renderProductDetail(id) {
+   const rec = RECORDS.find(r => r.id === id);
+   if (!rec) return;
+
+   detailQty = 1;
+   document.getElementById("crumbTitle").textContent = rec.title;
+
+   const html = `
+    <div class="product-detail-card">
+     <div class="product-showcase">
+      <div class="showcase-stage">
+       <div class="showcase-disc" id="detailDisc">
+        <div class="showcase-disc-label" style="background: ${rec.palette.discLabel};">
+         <span style="color: ${rec.palette.accent};">${rec.label.split(' ')[0]}</span>
+         <strong style="margin: 3px 0; font-size: 0.62rem;">${rec.format}</strong>
+         <span>${rec.catNo}</span>
+        </div>
+       </div>
+       <div class="showcase-sleeve" style="background: ${rec.palette.bg}; color: ${rec.palette.text};">
+        <div style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: ${rec.palette.accent}; border-bottom: 1px solid ${rec.palette.accent}; padding-bottom: 6px;">
+         ${rec.label} • ${rec.catNo}
+        </div>
+        <div style="text-align: center;">
+         <div style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; line-height: 1.15;">${rec.title}</div>
+         <div style="font-style: italic; margin-top: 8px; opacity: 0.9;">${rec.artist}</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.85;">
+         <span>${rec.format}</span>
+         <span>${rec.year}</span>
+        </div>
+       </div>
+      </div>
+
+      <div class="audio-preview-box">
+       <div class="audio-status">
+        <span>Acoustic Needle Audition</span>
+        <strong id="detailAudioLabel">Ready — ${rec.format} Groove</strong>
+       </div>
+       <button class="brass-btn" id="detailPlayBtn" onclick="toggleDetailPreview('${rec.id}')">▶ Spin Sample</button>
+      </div>
+     </div>
+
+     <div class="product-info">
+      <div style="font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); margin-bottom: 6px;">
+       ${rec.genre} • ${rec.decade}
+      </div>
+      <h1>${rec.title}</h1>
+      <div class="product-artist">${rec.artist}</div>
+
+      <div class="product-price-row">
+       <span class="product-price">${formatPrice(rec.priceUSD)}</span>
+       <span class="stock-pill">${rec.stock === 1 ? "Single Vault Copy Remaining" : `${rec.stock} Copies in Vault`}</span>
+      </div>
+
+      <div class="condition-note-box">
+       <strong style="font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; color: var(--oxblood); display: block; margin-bottom: 4px;">
+        Curator's Grading Notes (Grade: ${rec.condition})
+       </strong>
+       ${rec.conditionNotes}
+      </div>
+
+      <div class="add-controls">
+       <div class="qty-stepper">
+        <button onclick="changeDetailQty(-1, ${rec.stock})" aria-label="Decrease quantity">−</button>
+        <span id="detailQtyVal">1</span>
+        <button onclick="changeDetailQty(1, ${rec.stock})" aria-label="Increase quantity">+</button>
+       </div>
+       <button class="btn-primary" style="flex: 1;" onclick="addToCart('${rec.id}', detailQty)">
+        Add to Collector's Crate
+       </button>
+      </div>
+
+      <table class="specs-table">
+       <tr><td>Record Label</td><td>${rec.label}</td></tr>
+       <tr><td>Catalogue No.</td><td>${rec.catNo}</td></tr>
+       <tr><td>Pressing Year</td><td>${rec.year} (${rec.decade})</td></tr>
+       <tr><td>Format &amp; Size</td><td>${rec.format} — ${rec.size}</td></tr>
+       <tr><td>Condition Grade</td><td><strong>${rec.condition}</strong> (Play-Graded)</td></tr>
+      </table>
+
+      <div class="tracklist-box">
+       <h3>Sleeve Tracklist</h3>
+       <div class="tracklist-cols">
+        <div>
+         <strong style="color: var(--oxblood); display: block; margin-bottom: 4px;">SIDE A</strong>
+         <ul>${rec.tracks.sideA.map(t => `<li>${t}</li>`).join("")}</ul>
+        </div>
+        <div>
+         <strong style="color: var(--oxblood); display: block; margin-bottom: 4px;">SIDE B</strong>
+         <ul>${rec.tracks.sideB.map(t => `<li>${t}</li>`).join("")}</ul>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   `;
+
+   document.getElementById("productDetailContainer").innerHTML = html;
+
+   // Related items (same genre or decade, excluding current)
+   const related = RECORDS
+    .filter(r => r.id !== rec.id && (r.genre === rec.genre || r.decade === rec.decade))
+    .slice(0, 4);
+   document.getElementById("relatedGrid").innerHTML = related.map(createRecordCardHTML).join("");
+  }
+
+  function changeDetailQty(delta, maxStock) {
+   detailQty = Math.max(1, Math.min(maxStock, detailQty + delta));
+   document.getElementById("detailQtyVal").textContent = detailQty;
+  }
+
+  // ==========================================
+  // 7. WEB AUDIO API — WARM VINYL CRACKLE + MELODY
+  // ==========================================
+  let audioCtx = null;
+  let activeAudioState = { playing: false, source: null, timer: null, target: null };
+
+  function ensureAudioContext() {
+   if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new Ctx();
+   }
+   if (audioCtx.state === "suspended") audioCtx.resume();
+  }
+
+  function startVintageGroove(freqs) {
+   ensureAudioContext();
+
+   // 1. Subtle warm vinyl crackle noise buffer
+   const bufferSize = audioCtx.sampleRate * 2;
+   const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+   const output = noiseBuffer.getChannelData(0);
+   for (let i = 0; i < bufferSize; i++) {
+    const rand = Math.random();
+    output[i] = rand > 0.996 ? (Math.random() * 0.45 - 0.22) : (Math.random() * 0.025 - 0.012);
+   }
+
+   const whiteNoise = audioCtx.createBufferSource();
+   whiteNoise.buffer = noiseBuffer;
+   whiteNoise.loop = true;
+
+   const bandpass = audioCtx.createBiquadFilter();
+   bandpass.type = "bandpass";
+   bandpass.frequency.value = 1400;
+   bandpass.Q.value = 0.7;
+
+   const noiseGain = audioCtx.createGain();
+   noiseGain.gain.value = 0.18;
+
+   whiteNoise.connect(bandpass);
+   bandpass.connect(noiseGain);
+   noiseGain.connect(audioCtx.destination);
+   whiteNoise.start();
+
+   // 2. Lo-fi nostalgic horn / Rhodes arpeggio motif
+   let step = 0;
+   const playNote = () => {
+    if (!activeAudioState.playing) return;
+    const osc = audioCtx.createOscillator();
+    const noteFilter = audioCtx.createBiquadFilter();
+    const env = audioCtx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.value = freqs[step % freqs.length];
+    step++;
+
+    noteFilter.type = "lowpass";
+    noteFilter.frequency.value = 950; // Authentic horn/gramophone roll-off
+
+    const now = audioCtx.currentTime;
+    env.gain.setValueAtTime(0.001, now);
+    env.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
+    env.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+
+    osc.connect(noteFilter);
+    noteFilter.connect(env);
+    env.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.9);
+   };
+
+   playNote();
+   const timer = setInterval(playNote, 680);
+
+   activeAudioState.source = whiteNoise;
+   activeAudioState.timer = timer;
+  }
+
+  function stopAllAudio() {
+   activeAudioState.playing = false;
+   if (activeAudioState.source) {
+    try { activeAudioState.source.stop(); } catch (e) {}
+    activeAudioState.source = null;
+   }
+   if (activeAudioState.timer) {
+    clearInterval(activeAudioState.timer);
+    activeAudioState.timer = null;
+   }
+
+   // Reset Hero UI
+   const heroDisc = document.getElementById("heroDisc");
+   const heroTonearm = document.getElementById("heroTonearm");
+   const heroBtn = document.getElementById("heroSpinBtn");
+   const heroLabel = document.getElementById("heroAudioLabel");
+   if (heroDisc) {
+    heroDisc.classList.remove("spinning");
+    heroTonearm.classList.remove("engaged");
+    heroBtn.textContent = "Drop Needle";
+    heroLabel.textContent = "Idle — Ready to Spin";
+   }
+
+   // Reset Detail UI
+   const detailDisc = document.getElementById("detailDisc");
+   const detailBtn = document.getElementById("detailPlayBtn");
+   const detailLabel = document.getElementById("detailAudioLabel");
+   if (detailDisc) {
+    detailDisc.classList.remove("playing");
+    detailBtn.textContent = "▶ Spin Sample";
+    detailLabel.textContent = "Ready — Preview Groove";
+   }
+  }
+
+  function toggleHeroTurntable() {
+   const wasPlayingHero = activeAudioState.playing && activeAudioState.target === "hero";
+   stopAllAudio();
+   if (!wasPlayingHero) {
+    activeAudioState.playing = true;
+    activeAudioState.target = "hero";
+    document.getElementById("heroDisc").classList.add("spinning");
+    document.getElementById("heroTonearm").classList.add("engaged");
+    document.getElementById("heroSpinBtn").textContent = "Lift Needle";
+    document.getElementById("heroAudioLabel").textContent = "Spinning — 78 RPM Shellac";
+    startVintageGroove([261.6, 329.6, 392.0, 493.9]);
+   }
+  }
+
+  function toggleDetailPreview(recId) {
+   const rec = RECORDS.find(r => r.id === recId);
+   const wasPlayingDetail = activeAudioState.playing && activeAudioState.target === recId;
+   stopAllAudio();
+   if (!wasPlayingDetail && rec) {
+    activeAudioState.playing = true;
+    activeAudioState.target = recId;
+    document.getElementById("detailDisc").classList.add("playing");
+    document.getElementById("detailPlayBtn").textContent = "■ Lift Needle";
+    document.getElementById("detailAudioLabel").textContent = `Playing — ${rec.catNo}`;
+    startVintageGroove(rec.audioFreqs);
+   }
+  }
+
+  // ==========================================
+  // 8. SHOPPING CART & CHECKOUT
+  // ==========================================
+  function addToCart(id, qty = 1) {
+   const rec = RECORDS.find(r => r.id === id);
+   if (!rec) return;
+
+   const existing = state.cart.find(item => item.id === id);
+   if (existing) {
+    if (existing.qty + qty > rec.stock) {
+     showToast(`Only ${rec.stock} archival copy available in the vault.`);
+     existing.qty = rec.stock;
+    } else {
+     existing.qty += qty;
+     showToast(`Updated "${rec.title}" in your crate.`);
+    }
+   } else {
+    state.cart.push({ id: rec.id, qty: Math.min(qty, rec.stock) });
+    showToast(`Added "${rec.title}" to your crate.`);
+   }
+
+   saveCart();
+   renderCart();
+   openCart();
+  }
+
+  function updateCartQty(id, delta) {
+   const item = state.cart.find(i => i.id === id);
+   const rec = RECORDS.find(r => r.id === id);
+   if (!item || !rec) return;
+
+   const nextQty = item.qty + delta;
+   if (nextQty <= 0) {
+    removeCartItem(id);
+    return;
+   }
+   if (nextQty > rec.stock) {
+    showToast(`Maximum vault stock (${rec.stock}) reached.`);
+    return;
+   }
+   item.qty = nextQty;
+   saveCart();
+   renderCart();
+  }
+
+  function removeCartItem(id) {
+   state.cart = state.cart.filter(i => i.id !== id);
+   saveCart();
+   renderCart();
+  }
+
+  function getCartTotals() {
+   let subtotalUSD = 0;
+   let totalCount = 0;
+   state.cart.forEach(item => {
+    const rec = RECORDS.find(r => r.id === item.id);
+    if (rec) {
+     subtotalUSD += rec.priceUSD * item.qty;
+     totalCount += item.qty;
+    }
+   });
+   const shippingUSD = subtotalUSD === 0 || subtotalUSD >= 150 ? 0 : 14;
+   return { subtotalUSD, shippingUSD, totalUSD: subtotalUSD + shippingUSD, totalCount };
+  }
+
+  function renderCart() {
+   const { subtotalUSD, shippingUSD, totalUSD, totalCount } = getCartTotals();
+   document.getElementById("cartCount").textContent = totalCount;
+
+   const container = document.getElementById("cartItemsContainer");
+   const footer = document.getElementById("cartFooter");
+
+   // Shipping progress bar ($150 threshold)
+   const pct = Math.min(100, (subtotalUSD / 150) * 100);
+   document.getElementById("shippingBarFill").style.width = `${pct}%`;
+   if (subtotalUSD >= 150) {
+    document.getElementById("shippingMsg").textContent = "✦ Unlocked complimentary insured crate shipping!";
+   } else {
+    const remaining = 150 - subtotalUSD;
+    document.getElementById("shippingMsg").textContent =
+     `Add ${formatPrice(remaining)} more for free insured crate shipping`;
+   }
+
+   if (state.cart.length === 0) {
+    container.innerHTML = `
+     <div class="cart-empty">
+      <p style="font-size: 2rem; margin-bottom: 8px;">◎</p>
+      <h4 style="font-family: var(--font-display); font-size: 1.2rem; color: var(--espresso); margin-bottom: 6px;">Your Crate is Empty</h4>
+      <p style="font-size: 0.9rem; margin-bottom: 18px;">Explore our 78 RPM shellac and deep-groove LPs to start your stack.</p>
+      <button class="btn-secondary" onclick="closeCart(); navigateTo('catalogue');">Browse Records</button>
+     </div>
+    `;
+    footer.style.display = "none";
+    return;
+   }
+
+   footer.style.display = "block";
+   container.innerHTML = state.cart.map(item => {
+    const rec = RECORDS.find(r => r.id === item.id);
+    if (!rec) return "";
+    return `
+     <div class="cart-item">
+      <div class="cart-thumb" style="background: ${rec.palette.bg}; color: ${rec.palette.text};">
+       ${rec.catNo}
+      </div>
+      <div class="cart-item-info">
+       <h4>${rec.title}</h4>
+       <p>${rec.artist} • Grade: ${rec.condition}</p>
+       <div class="cart-qty-mini">
+        <button onclick="updateCartQty('${rec.id}', -1)">−</button>
+        <span>${item.qty}</span>
+        <button onclick="updateCartQty('${rec.id}', 1)">+</button>
+       </div>
+      </div>
+      <div class="cart-item-actions">
+       <span class="cart-item-price">${formatPrice(rec.priceUSD * item.qty)}</span>
+       <button class="remove-item-btn" onclick="removeCartItem('${rec.id}')">Remove</button>
+      </div>
+     </div>
+    `;
+   }).join("");
+
+   document.getElementById("cartSubtotal").textContent = formatPrice(subtotalUSD);
+   document.getElementById("cartShipping").textContent = shippingUSD === 0 ? "Complimentary" : formatPrice(shippingUSD);
+   document.getElementById("cartTotal").textContent = formatPrice(totalUSD);
+  }
+
+  function openCart() {
+   document.getElementById("cartDrawer").classList.add("open");
+   document.getElementById("cartBackdrop").classList.add("open");
+  }
+
+  function closeCart() {
+   document.getElementById("cartDrawer").classList.remove("open");
+   document.getElementById("cartBackdrop").classList.remove("open");
+  }
+
+  function openCheckoutModal() {
+   closeCart();
+   const { subtotalUSD, shippingUSD, totalUSD } = getCartTotals();
+   const lines = state.cart.map(item => {
+    const rec = RECORDS.find(r => r.id === item.id);
+    return `<div>${item.qty}× ${rec.title} (${rec.format}) — <strong>${formatPrice(rec.priceUSD * item.qty)}</strong></div>`;
+   }).join("");
+
+   document.getElementById("checkoutSummaryBox").innerHTML = `
+    <div style="text-transform: uppercase; color: var(--oxblood); margin-bottom: 8px; font-weight: 700;">Crate Manifest</div>
+    ${lines}
+    <hr style="border: none; border-top: 1px dashed var(--mahogany); margin: 10px 0;">
+    <div>Archival Packing &amp; Insurance: ${shippingUSD === 0 ? "Complimentary" : formatPrice(shippingUSD)}</div>
+    <div style="font-size: 1rem; margin-top: 6px;"><strong>Total Due: ${formatPrice(totalUSD)}</strong></div>
+   `;
+
+   document.getElementById("checkoutFormWrap").style.display = "block";
+   document.getElementById("checkoutSuccessWrap").style.display = "none";
+   document.getElementById("checkoutModal").classList.add("open");
+  }
+
+  function closeCheckoutModal() {
+   document.getElementById("checkoutModal").classList.remove("open");
+  }
+
+  function submitOrder(e) {
+   e.preventDefault();
+   const name = document.getElementById("coName").value;
+   const city = document.getElementById("coCity").value;
+   const { totalUSD, totalCount } = getCartTotals();
+   const ledgerNo = "VN-" + Math.floor(100000 + Math.random() * 900000);
+
+   document.getElementById("orderReceiptBox").innerHTML = `
+    <div><strong>Ledger Ref:</strong> ${ledgerNo}</div>
+    <div><strong>Collector:</strong> ${name}</div>
+    <div><strong>Destination:</strong> ${city}</div>
+    <div><strong>Discs Reserved:</strong> ${totalCount} archival pressing(s)</div>
+    <div><strong>Total Settled:</strong> ${formatPrice(totalUSD)}</div>
+   `;
+
+   state.cart = [];
+   saveCart();
+   renderCart();
+
+   document.getElementById("checkoutFormWrap").style.display = "none";
+   document.getElementById("checkoutSuccessWrap").style.display = "block";
+  }
+
+  function finishCheckout() {
+   closeCheckoutModal();
+   navigateTo("home");
+  }
+
+  // ==========================================
+  // 9. TOAST & INIT
+  // ==========================================
+  let toastTimer = null;
+  function showToast(msg) {
+   const el = document.getElementById("toast");
+   el.textContent = msg;
+   el.classList.add("show");
+   clearTimeout(toastTimer);
+   toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // Initialize App
+  renderFeatured();
+  applyFilters();
+  renderCart();
+ </script>
+</body>
+</html>
+
